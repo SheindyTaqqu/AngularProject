@@ -1,0 +1,18 @@
+<mat-toolbar class="nav">
+  <span class="title" >
+    <img src="/1.png" alt="logo" class="logo">
+  </span>
+  <span class="actions">
+    <button mat-button routerLink="/Products">Products</button>
+    <button mat-button routerLink="/About">About Us</button>
+    <button mat-button routerLink="/list">List</button>
+    <div class="cart-wrapper">
+      <button routerLink="/Bag" class="cart-btn">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+
+      <span class="cart-badge">{{ amount }}</span>
+    </div>
+  </span>
+</mat-toolbar>
+<router-outlet></router-outlet>

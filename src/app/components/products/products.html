@@ -1,0 +1,63 @@
+
+<div class="page-layout" [class.cart-open]="showCart">
+
+  <div class="products-container">
+      <mat-card *ngFor="let item of prodacts"
+                class="product-card"
+                (click)="openDialog(item)">
+          
+          <img mat-card-image [src]="item.picture" alt="{{item.name}}">
+          
+          <mat-card-title>{{ item.name }}</mat-card-title>
+          
+          <mat-card-subtitle [style.color]="item.department | colorDep">
+              {{ item.department }}
+          </mat-card-subtitle>
+
+          <mat-card-content>
+              <p>{{ item.description }}</p>
+              <p>Price: {{ item.price | currency:'USD':'symbol':'1.2-2' }}</p>
+          </mat-card-content>
+
+      </mat-card>
+  </div>
+
+  <!-- Cart Side Panel -->
+  <div class="cart-panel" [class.open]="showCart">
+    <h3 class="cart-title">Your Cart</h3>
+
+    <div *ngIf="bag.length === 0" class="empty-cart">
+      <div style="font-size:36px">🛒</div>
+      <div>Your cart is empty</div>
+    </div>
+
+    <div *ngFor="let item of bag" class="cart-item">
+      <img [src]="item.product.picture" alt="{{item.product.name}}" class="cart-item-img">
+      <div class="cart-item-info">
+        <div class="cart-item-name">{{ item.product.name }}</div>
+        <div class="cart-item-price">{{ (item.product.price ?? 0) * item.quantity | currency:'USD':'symbol':'1.2-2' }}</div>
+        <div class="qty-box">
+          <button mat-mini-fab color="primary" (click)="increase(item.product.name!); $event.stopPropagation()">+</button>
+          <span>{{ item.quantity }}</span>
+          <button mat-mini-fab color="warn" (click)="decrease(item.product.name!); $event.stopPropagation()">−</button>
+        </div>
+      </div>
+      <button mat-icon-button color="warn" (click)="remove(item.product.name!); $event.stopPropagation()">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+
+    <div class="cart-summary" *ngIf="bag.length > 0">
+      <div>Items: <strong>{{ amount }}</strong></div>
+      <div>Total: <strong>{{ Tprice | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toggle Cart Button -->
+<button class="cart-toggle-btn" (click)="toggleCart()">
+  <mat-icon>shopping_cart</mat-icon>
+  <span *ngIf="amount > 0" class="toggle-badge">{{ amount }}</span>
+</button>
